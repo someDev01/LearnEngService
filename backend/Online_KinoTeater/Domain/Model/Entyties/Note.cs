@@ -60,7 +60,7 @@ public class Note : Entity
         Source? source = null)
     {
         if (string.IsNullOrWhiteSpace(word))
-            return Result<Note>.Failure("Слово на английском не указано");
+            return Result<Note>.Failure("Слово заметки на не указано");
 
         if (transcription is null)
             return Result<Note>.Failure("Транскрипция слова не может быть пустая");
@@ -69,7 +69,7 @@ public class Note : Entity
             return Result<Note>.Failure("Переводов слова не может быть  больше 3");
 
         if (examples?.Count > 3)
-            return Result<Note>.Failure("Примеров не может быть больше 3");
+            return Result<Note>.Failure("Примеров слова не может быть больше 3");
 
         return Result<Note>.Success(new Note(
             userId,
@@ -133,7 +133,7 @@ public class Note : Entity
                               s.Hours == source.Hours && 
                               s.Minutes == source.Minutes && 
                               s.Seconds == source.Seconds))
-            return Result.Failure("Такой источник контекст в заметке уже есть");
+            return Result.Failure("Такой источник контекста в заметке уже есть");
         
         _sources.Add(source);
         return Result.Success();

@@ -5,10 +5,13 @@ using Application.Common.Llm;
 using Application.Interfaces.Clients.Llm;
 using Domain.Model.Common;
 using Infrastructure.Dtos;
+using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services.Llm.OpenAiCompatible;
 
-public  abstract class OpenAiCompatibleLlmClient(HttpClient client): ILlmClient
+public  abstract class OpenAiCompatibleLlmClient(
+    HttpClient client, 
+    ILogger<OpenAiCompatibleLlmClient> logger): ILlmClient
 {
     public  abstract LlmProvider Provider { get; }
     public async Task<Result<string?>> SendAsync(string prompt, string model, CancellationToken cancellationToken)
@@ -30,25 +33,33 @@ public  abstract class OpenAiCompatibleLlmClient(HttpClient client): ILlmClient
             };
 
             var response = await client.PostAsJsonAsync(uri, body, cancellationToken);
-            
+
             if (response.StatusCode == HttpStatusCode.TooManyRequests)
-                return Result<string?>.Failure("LLM_RATE_LIMITED");
-        
+            {
+                logger.LogError($"Количество запросов к серверу ограничено. {response.StatusCode}");
+                return Result<string?>.Failure("Количество запросов к серверу ограничено. Попробуйте позже");
+            }
+
             if (!response.IsSuccessStatusCode)
-                return Result<string?>.Failure($"LLM error: {response.StatusCode}");
+            {
+                logger.LogError($"Не удалось выполнить запрос к сервису. {response.StatusCode}");
+                return Result<string?>.Failure("Не удалось выполнить запрос к сервису. Попробуйте еще раз");
+            }
         
             var json = await response.Content.ReadAsStringAsync(cancellationToken);
             var parsed = JsonSerializer.Deserialize<LlmResponse>(json);
-            var content = parsed?.choices[0].message?.content.Trim();
+            var content = parsed?.choices[0].message.content.Trim();
 
             return Result<string?>.Success(content);
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
-            return Result<string?>.Failure($"Ошибка сети при обращении к {Provider}");
+            logger.LogError(ex, "Не удалось связаться с сервисом. Проверьте подключение к сети");
+            return Result<string?>.Failure("Не удалось связаться с сервисом. Проверьте подключение к сети");
         }
-        catch (TaskCanceledException)
+        catch (TaskCanceledException ex)
         {
+            logger.LogError(ex, "Сервис отвечает слишком долго. Попробуйте еще раз");
             return Result<string?>.Failure("Сервис отвечает слишком долго. Попробуйте еще раз");
         }
     }

@@ -36,7 +36,7 @@ public class ImageProcessor: IImageProcessor
         }
         catch (UnknownImageFormatException)
         {
-            return Result<Stream>.Failure("Файл не является изображением");
+            return Result<Stream>.Failure("Неподдерживаемый формат изображения");
         }
         catch (InvalidImageContentException)
         {

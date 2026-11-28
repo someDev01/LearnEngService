@@ -1,5 +1,3 @@
-import Modal from '../../modal/Modal';
-import ButtonClose from '../../ui/button_close/ButtonClose';
 import styles from '../video_player/video_player.module.css';
 import YoutubePlayer from '../../ui/youtube_player/YoutubePlayer';
 import Controls from '../../ui/controls/Controls';
@@ -13,7 +11,6 @@ import { toast } from 'react-toastify';
 import { formatTime } from '../../utils/format_time/formatTime';
 import { noteApi } from '../../api/note';
 import WordPopUp from '../popup/WordPopup';
-import ButtonX from '../../ui/button_x/ButtonX';
 import VideoPlayerHeader from '../../features/player/components/video_player_header/VideoPlayerHeader';
 import { useLocation } from 'react-router-dom';
 
@@ -26,7 +23,6 @@ function VideoPlayer(){
     const [player, setPlayer] = useState(null);
     const [data, setData] = useState(null);
     const [usersNotes, setUsersNotes] = useState([]);
-    const [addedNotesFromVideo, setAddedNotesFromVideo] = useState([]);
     const [noteCreating, setNoteCreating] = useState(false);
     const [selectedWord, setSelectedWord] = useState(null); 
 
@@ -38,10 +34,6 @@ function VideoPlayer(){
         if(!word) return false;
         return usersNotes.some(note => note.word.toLowerCase() === word.toLowerCase());
     }
-    const getNoteByWord = (word) => {
-        if(!word) return null;
-        return usersNotes.find(note => note.word.toLowerCase() === word.toLowerCase());
-    };
 
     const [subtitles, setSubtitles] = useState({
         en:[],
@@ -54,12 +46,7 @@ function VideoPlayer(){
     const [isShowedRu, setIsShowedRu] = useState(true);
 
     const onToggleEn = () => {setIsShowedEn(prev => !prev)};
-    const onToggleRu = () => {setIsShowedRu(prev => !prev)};
-
-    const closeModal = () => {
-        setPlayer(null);
-        dispatch(closeVideoModal())
-    }    
+    const onToggleRu = () => {setIsShowedRu(prev => !prev)};    
 
     const closeWordPopup = () => {
         dispatch(closeModalWordPopup());

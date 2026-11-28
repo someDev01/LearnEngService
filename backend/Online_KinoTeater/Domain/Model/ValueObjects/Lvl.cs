@@ -4,7 +4,7 @@ namespace Domain.Model.ValueObjects;
 
 public record Lvl(string Value): ValueObject
 {
-    private readonly static string[] _availableLvls = 
+    private static readonly string[] _availableLvls = 
     [
         "A1",
         "A2",

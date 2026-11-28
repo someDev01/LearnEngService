@@ -8,7 +8,7 @@ public class TranslateWordCommandValidator: AbstractValidator<TranslateWordComma
     public TranslateWordCommandValidator()
     {
         RuleFor(p => p.Word)
-            .NotNull().WithMessage("Слово не указано")
-            .NotEmpty().WithMessage("Слово не может быть пустым");
+            .NotNull().WithMessage("Поле 'Слово' не указано")
+            .NotEmpty().WithMessage("Поле 'Слово' не может быть пустым");
     }
 }

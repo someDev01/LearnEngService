@@ -34,7 +34,7 @@ public class User : Entity
     public static Result<User> Create(Email email, Role? role)
     {
         if (email is null)
-            return Result<User>.Failure("email для создания пользователя обязательна");
+            return Result<User>.Failure("email-почта для создания пользователя обязательна");
 
         if (role is null)
             return Result<User>.Failure("Роль для пользователя не указана");
@@ -50,7 +50,7 @@ public class User : Entity
     public Result UploadAvatar(string avatarPath)
     {
         if (string.IsNullOrWhiteSpace(avatarPath))
-            return Result.Failure("Путь к аватарке обязателен");
+            return Result.Failure("Путь к аватарке не указан");
 
         AvatarPath = avatarPath;
         return Result.Success();

@@ -3,28 +3,23 @@ using Amazon.S3.Model;
 using Application.Interfaces.Storage;
 using Domain.Model.Common;
 using Infrastructure.Settings.Storage;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace Infrastructure.Services.Storage;
 
 public class S3StorageService(
     IAmazonS3 s3, 
-    IOptions<S3Settings> optionsS3) : IFileStorageService
+    IOptions<S3Settings> optionsS3,
+    ILogger<S3StorageService> logger) : IFileStorageService
 {
     private readonly S3Settings _settings = optionsS3.Value;
 
     public Result<string> GetPublicUrl(string key)
     {
-        try
-        {
-            var url = $"{_settings.PublicUrl}/{_settings.BucketName}/{key}";
+        var url = $"{_settings.PublicUrl}/{_settings.BucketName}/{key}";
 
-            return Result<string>.Success(url);
-        }
-        catch (AmazonS3Exception ex)
-        {
-            return Result<string>.Failure($"Ошибка S3: {ex.Message}");
-        }
+        return Result<string>.Success(url);
     }
 
     public async Task<Result<string>> UploadAsync(
@@ -45,7 +40,8 @@ public class S3StorageService(
         }
         catch(AmazonS3Exception ex)
         {
-            return Result<string>.Failure($"Ошибка S3: {ex.Message}");
+            logger.LogError(ex, "Не удалось загрузить файл в S3");
+            return Result<string>.Failure("Не удалось загрузить файл. Попробуйте еще раз");
         }
     }
 
@@ -64,21 +60,20 @@ public class S3StorageService(
         }
         catch(AmazonS3Exception ex)
         {
-            return Result.Failure($"Ошибка S3: {ex.Message}");
+            logger.LogError(ex, "Не удалось удалить файл из S3");
+            return Result.Failure("Не удалось удалить файл. Попробуйте еще раз");
         }
     }
 
     public async Task<string> GetFileContentAsync(string key, CancellationToken cancellationToken)
     {
-        var response = await s3.GetObjectAsync(new GetObjectRequest
+        using var response = await s3.GetObjectAsync(new GetObjectRequest
         {
             BucketName = _settings.BucketName,
             Key = key,
         }, cancellationToken);
-
-        var stream = response.ResponseStream;
-
-        using var reader = new StreamReader(stream);
+        
+        using var reader = new StreamReader(response.ResponseStream);
         var content = await reader.ReadToEndAsync(cancellationToken);
 
         return content;

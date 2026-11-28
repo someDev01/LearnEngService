@@ -10,8 +10,6 @@ import { closeModalEditNote, closeModalViewNote, openModalEditNote, openModalVie
 import ViewNoteForm from '../../widgets/view_note/ViewNoteForm';
 import { closeMenu } from '../../redux/slices/menuSlice';
 import EditNoteForm from '../../widgets/edit_note/EditNoteForm';
-import Progress from '../../widgets/progress/Progress';
-import TrainingModal from '../../widgets/training/TrainingModal';
 import VideoPlayer from '../../widgets/video_player/VideoPlayer';
 import { convertToTimeSeconds } from './../../utils/convert_time/convertToTimeSeconds';
 import { GetPageSize } from '../../utils/size/getPageSize';
@@ -21,7 +19,6 @@ import { useSearch } from '../../hooks/search/useSearch';
 import NoFound from '../../ui/nofound/NoFound';
 import SearchContent from '../../ui/search/SearchContent';
 
-const notesTimeout = 500; 
 function DictionaryPage(){
 
     const dispatch = useDispatch();
@@ -44,7 +41,6 @@ function DictionaryPage(){
 
     const [openedNote, setOpenedNote] = useState(null);
     const [editingNote, setEditingNote] = useState(null);
-    const [selectedLanguage, setSelectedLanguage] = useState(null);
     const [loadingSave, setLoadingSave] = useState(false);
 
     const {query, setQuery, searchResults, setSearchResults, totalSearched, isLoading, setIsLoading, hasSearched, hasMore: searchHasMore, setHasMore: setSearchHasMore} 

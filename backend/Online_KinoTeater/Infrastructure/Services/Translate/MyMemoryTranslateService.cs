@@ -5,13 +5,15 @@ using Application.Settings.Cache;
 using Domain.Model.Common;
 using Microsoft.Extensions.Options;
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services.Translate;
 
 public class MyMemoryTranslateService(
     HttpClient client,
     ICacheService cacheService,
-    IOptions<CacheTtlSettings> optionsCacheKeys) : ITranslateService
+    IOptions<CacheTtlSettings> optionsCacheKeys,
+    ILogger<MyMemoryTranslateService> logger) : ITranslateService
 {
     private readonly CacheTtlSettings _settingsCacheKeys = optionsCacheKeys.Value;
 
@@ -31,7 +33,10 @@ public class MyMemoryTranslateService(
 
         var response = await client.GetAsync(url, cancellationToken);
         if (!response.IsSuccessStatusCode)
-            return Result<string?>.Failure($"Translation error: {response.StatusCode}");
+        {
+            logger.LogError($"Не удалось выполнить запрос к сервису перевода. {response.StatusCode}");
+            return Result<string?>.Failure("Не удалось выполнить запрос к сервису перевода");
+        }
 
         var json = await response.Content.ReadAsStringAsync(cancellationToken);
 

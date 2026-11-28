@@ -9,16 +9,16 @@ public class VerificationCodeCommandValidator: AbstractValidator<VerificationCod
     public VerificationCodeCommandValidator()
     {
         RuleFor(p => p.Email)
-            .NotEmpty().WithMessage("Заполните email");
+            .NotEmpty().WithMessage("Заполните поле 'Email'");
 
         When(e => !string.IsNullOrWhiteSpace(e.Email), () =>
         {
             RuleFor(p => p.Email)
-                .Must(e => e.IsValidEmailAndGmail()).WithMessage("email должен содержать @mail и .ru");
+                .Must(e => e.IsValidEmailAndGmail()).WithMessage("Поле 'Email' должно содержать @mail и .ru");
         });
 
         RuleFor(p => p.Code)
-            .NotEmpty().WithMessage("Введите код")
-            .Length(5).WithMessage("Код должен быть 5-и значным");
+            .NotEmpty().WithMessage("Введите значение для поля 'Код'")
+            .Length(5).WithMessage("Поле 'Код' должно быть 5-и значным");
     }
 }

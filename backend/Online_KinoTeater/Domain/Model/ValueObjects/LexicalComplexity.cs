@@ -17,7 +17,7 @@ public record LexicalComplexity(string Value): ValueObject
             return Result<LexicalComplexity>.Failure("Сложность лексики не указана!");
 
         if (!_allowedValues.Contains(value, StringComparer.OrdinalIgnoreCase))
-            return Result<LexicalComplexity>.Failure($"Недопустимые значения лексики!");
+            return Result<LexicalComplexity>.Failure("Недопустимые значения лексики!");
 
         return Result<LexicalComplexity>.Success(new LexicalComplexity(value));
     }

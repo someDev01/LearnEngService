@@ -11,6 +11,6 @@ public class UpdateSubtitleCommandValidator: AbstractValidator<UpdateSubtitleCom
         RuleFor(r => r.Format)
             .NotEmpty()
             .Must(f => Enum.TryParse<SubtitleFormat>(f, true, out _))
-            .WithMessage("Некорректный формат субтитра");
+            .WithMessage("Некорректный формат поля субтитра");
     }
 }

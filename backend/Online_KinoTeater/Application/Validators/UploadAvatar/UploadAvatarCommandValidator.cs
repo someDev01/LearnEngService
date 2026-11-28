@@ -14,7 +14,7 @@ public class UploadAvatarCommandValidator: AbstractValidator<UploadAvatarCommand
                 var ext = Path.GetExtension(n).ToLowerInvariant();
                 return ImageConstants.AllowedImagesTypes.ContainsKey(ext);
             })
-            .WithMessage("Недопустимое расширение файла");
+            .WithMessage("В поле указано недопустимое расширение файла");
 
         RuleFor(r => r)
             .Must(cmd =>
@@ -24,11 +24,11 @@ public class UploadAvatarCommandValidator: AbstractValidator<UploadAvatarCommand
                     ImageConstants.AllowedImagesTypes.TryGetValue(ext, out var expectedContentType) &&
                     cmd.ContentType.Equals(expectedContentType, StringComparison.OrdinalIgnoreCase);
             })
-            .WithMessage("Расширение файла не соответствует заявленному типу содержимого");
+            .WithMessage("в поле расширение файла не соответствует заявленному типу содержимого");
         
         RuleFor(r => r.FileLength)
             .GreaterThan(0)
             .LessThanOrEqualTo(ImageConstants.MAX_IMAGE_SIZE)
-            .WithMessage($"Размер файла должен быть больше 0 но не превышать {ImageConstants.MAX_IMAGE_SIZE}MB");
+            .WithMessage($"В поле 'Размер файла' значение должно быть больше 0 но не превышать {ImageConstants.MAX_IMAGE_SIZE}MB");
     }   
 }

@@ -5,12 +5,14 @@ using Infrastructure.Settings.Youtube;
 using Microsoft.Extensions.Options;
 using System.Net.Http.Json;
 using System.Xml;
+using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services.Youtube;
 
 public class YoutubeClient(
     HttpClient client,
-    IOptions<YoutubeApiSettings> options) : IYoutubeClient
+    IOptions<YoutubeApiSettings> options,
+    ILogger<YoutubeClient> logger) : IYoutubeClient
 {
     private readonly YoutubeApiSettings _settings = options.Value;
 
@@ -22,7 +24,10 @@ public class YoutubeClient(
 
         var response = await client.GetAsync(url);
         if (!response.IsSuccessStatusCode)
+        {
+            logger.LogError($"Не удалось выполнить запрос к сервису ютуба. {response.StatusCode}");
             return null!;
+        }
 
         var data = await response.Content.ReadFromJsonAsync<YoutubeApiResponse>();
 
