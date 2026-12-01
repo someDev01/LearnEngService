@@ -8,12 +8,7 @@ public static class ClaimsPrincipalExtentions
     public static Guid GetUserId(this ClaimsPrincipal claims)
     {
         string userId = claims?.FindFirst(ClaimTypes.NameIdentifier)?.Value!;
-        if (string.IsNullOrWhiteSpace(userId))
-            throw new UnauthorizedAccessException("Id пользователя в токене отсутствует");
-        if (!Guid.TryParse(userId, out var result))
-            throw new UnauthorizedAccessException("Id пользователя имеет неверный формат для токена");
-
-        return result;
+        return Guid.Parse(userId);
     }
 
     public static string GetNameUser(this ClaimsPrincipal claims)
@@ -36,13 +31,8 @@ public static class ClaimsPrincipalExtentions
 
     public static Guid GetJti(this ClaimsPrincipal claims)
     {
-        var jti = claims.FindFirst(JwtRegisteredClaimNames.Jti)?.Value;
-        if (string.IsNullOrWhiteSpace(jti))
-            throw new UnauthorizedAccessException("Jti отсутствует в токене");
-        if (!Guid.TryParse(jti, out var result))
-            throw new UnauthorizedAccessException("Некорректный Jti формат в токене");
-
-        return result;
+        var jti = claims?.FindFirst(JwtRegisteredClaimNames.Jti)?.Value;
+        return Guid.Parse(jti);
     }
 
     public static DateTime GetTokenExpireTime(this ClaimsPrincipal claims)

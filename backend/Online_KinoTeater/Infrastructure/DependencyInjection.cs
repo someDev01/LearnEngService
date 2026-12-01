@@ -294,7 +294,7 @@ public static class DependencyInjection
                 {
                     ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(
-                        Encoding.UTF8.GetBytes(settings.Value.SecretKey.ToString())),
+                        Encoding.UTF8.GetBytes(settings.Value.SecretKey)),
 
                     ValidateIssuer = true,
                     ValidIssuer = settings.Value.Issuer,
@@ -325,6 +325,13 @@ public static class DependencyInjection
                     },
                     OnTokenValidated = async context =>
                     {
+                        var userId = context.Principal?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                        if (!Guid.TryParse(userId, out _))
+                        {
+                            context.Fail("Неверный Id пользователя");
+                            return;
+                        }
+                        
                         var connection = context.HttpContext.RequestServices
                             .GetRequiredService<IConnectionMultiplexer>();
 
@@ -333,9 +340,13 @@ public static class DependencyInjection
                         var jti = context.Principal?
                             .FindFirst(JwtRegisteredClaimNames.Jti)?.Value;
 
-                        if (string.IsNullOrEmpty(jti)) return;
+                        if (string.IsNullOrEmpty(jti))
+                        {
+                            context.Fail("token jti отсутствует");
+                            return;
+                        };
 
-                        var revoked = await redis.KeyExistsAsync(CacheKeyBuilder.BuildRevokeKey(jti.ToString()));
+                        var revoked = await redis.KeyExistsAsync(CacheKeyBuilder.BuildRevokeKey(jti));
                         if (revoked)
                         {
                             context.Fail("Токен уже отозван");
@@ -348,21 +359,21 @@ public static class DependencyInjection
                             .GetRequiredService<ILoggerFactory>();
 
                         var logger = loggerFactory.CreateLogger("Jwt");
-                        logger.LogWarning($"Ошибка проверки JWT {context.Exception.Message}");
+                        logger.LogWarning(context.Exception.Message, "Ошибка проверки JWT");
 
-                        context.Fail("Invalid Token");
+                        context.Fail("Некорректный токен");
                         return Task.CompletedTask;
                     },
                     OnChallenge = context =>
                     {
                         context.HandleResponse();
 
-                        context.Response.StatusCode = 401;
+                        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
                         
                         var jwtSettings =
                             context.HttpContext.RequestServices.GetRequiredService<IOptions<JwtSettings>>().Value;
 
-                        if(context.Request.Cookies.TryGetValue(jwtSettings.TokenName, out _))
+                        if (context.Request.Cookies.ContainsKey(jwtSettings.TokenName))
                         {
                             context.Response.Cookies.Append(jwtSettings.TokenName, "", new CookieOptions
                             {
@@ -372,7 +383,7 @@ public static class DependencyInjection
                                 Expires = DateTimeOffset.UtcNow.AddDays(-1)
                             });
                         }
-
+                        
                         return Task.CompletedTask;
                     }
                 };

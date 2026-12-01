@@ -97,7 +97,9 @@ public static class AuthEndpoints
 
         #region AUTH ENDPOINTS
 
-        authGroup.MapGet("me", async (ClaimsPrincipal claims, IMediator mediator) =>
+        authGroup.MapGet("/me", async (
+            ClaimsPrincipal claims, 
+            IMediator mediator) =>
         {
             var userId = claims.GetUserId();
             var result = await mediator.Send(new GetUserByIdQuery(userId));
@@ -106,8 +108,8 @@ public static class AuthEndpoints
 
             return Results.Ok(new
             {
-                email = result.Value!.Email,
-                name = result.Value!.Name,
+                email = result.Value?.Email,
+                name = result.Value?.Name,
             });
         }).RequireAuthorization();
 
