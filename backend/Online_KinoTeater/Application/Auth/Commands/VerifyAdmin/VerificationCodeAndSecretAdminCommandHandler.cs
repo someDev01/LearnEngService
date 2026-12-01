@@ -1,7 +1,6 @@
 ﻿using Application.Common.Cache;
 using Application.Configs.Admin;
 using Application.Interfaces.AuthVerifucationPolicy;
-using Application.Interfaces.RoleAdmin;
 using Application.Interfaces.Token;
 using Application.Interfaces.UnitOfWork;
 using Application.Interfaces.VerificationCode;
@@ -13,7 +12,6 @@ using Domain.Repositories.User;
 using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.Options;
-using System.Data;
 
 namespace Application.Auth.Commands.VerifyAdmin;
 
@@ -22,7 +20,6 @@ public class VerificationCodeAndSecretAdminCommandHandler(
     IVerificationCodeService verificationCodeService,
     ITokenService tokenService,
     IUserRepository userRepository,
-    IAdminService adminService,
     IValidator<VerificationCodeAndSecretAdminCommand> validator,
     IUnitOfWork unitOfWork, 
     IOptions<CodeSettings> codeConfig,
@@ -83,11 +80,6 @@ public class VerificationCodeAndSecretAdminCommandHandler(
         {
             #region VALUEOBJECTS/ONE -> DOMAIN
             Role role;
-
-            bool exists = await adminService.ExistsRoleAdmin(cancellationToken);
-            if (exists)
-                return Result<string>.Failure("Ограничение: В бд не может быть больше 1 админа!");
-
             role = Role.Admin;
 
             var emailResult = Email.Create(userSendCode.Email);

@@ -14,7 +14,6 @@ using Application.Interfaces.Email;
 using Application.Interfaces.NoteCache;
 using Application.Interfaces.NotePolicy;
 using Application.Interfaces.NoteRead;
-using Application.Interfaces.RoleAdmin;
 using Application.Interfaces.Storage;
 using Application.Interfaces.Token;
 using Application.Interfaces.Translate;
@@ -63,7 +62,6 @@ using Infrastructure.Services.Email.Render;
 using Infrastructure.Services.Email.Smtp;
 using Infrastructure.Services.Jwt;
 using Infrastructure.Services.Llm;
-using Infrastructure.Services.RoleInit;
 using Infrastructure.Services.Storage;
 using Infrastructure.Services.Translate;
 using Infrastructure.Services.Youtube;
@@ -164,8 +162,6 @@ public static class DependencyInjection
 
         services.AddScoped<IEmailService, ResendEmailService>();
         services.AddScoped<IEmailTemplateRender, EmailTemplateRender>();
-
-        services.AddScoped<IAdminService, AdminService>();
 
         services.AddScoped<IVocabularyService, VocabularyService>();
 

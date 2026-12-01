@@ -18,7 +18,7 @@ public class Result
     public static Result Failure(string error) => new(false, error);
 }
 
-public class Result<T> : Result
+public sealed class Result<T> : Result
 {
     public T? Value { get; }
 
