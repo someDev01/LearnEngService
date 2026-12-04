@@ -12,10 +12,10 @@ export function useAuthMe(){
         const fetchUser = async() => {
             try{
                 setLoading(true);
-                const response = await authApi.me();
+                const response = await authApi.session();
 
                 if(response.success){
-                    dispatch(setUser({
+                    dispatch(setUser(!response.data ? null : {
                         email: response.data?.email,
                         name: response.data.name,
                     }));

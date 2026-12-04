@@ -49,9 +49,9 @@ export const authApi = {
         }
     },
 
-    me: async () => {
+    session: async () => {
         try{
-            const response = await apiClient.get('auth/me');
+            const response = await apiClient.get('auth/session');
             return {success: true, data: response.data}
         }
         catch(e){

@@ -97,10 +97,28 @@ public static class AuthEndpoints
 
         #region AUTH ENDPOINTS
 
-        authGroup.MapGet("/me", async (
-            ClaimsPrincipal claims, 
+        authGroup.MapGet("/session", async (
+            HttpContext context,
+            ClaimsPrincipal claims,
+            [FromServices] IOptions<JwtSettings> options,
             IMediator mediator) =>
         {
+            if (claims.Identity?.IsAuthenticated != true)
+            {
+                if (context.Request.Cookies.ContainsKey(options.Value.TokenName))
+                {
+                    context.Response.Cookies.Delete(options.Value.TokenName, new CookieOptions
+                    {
+                        HttpOnly = true,
+                        Secure = true,
+                        SameSite = SameSiteMode.Strict,
+                        Expires = DateTimeOffset.UtcNow.AddDays(-1)
+                    });
+                }
+
+                return Results.Ok();
+            }
+
             var userId = claims.GetUserId();
             var result = await mediator.Send(new GetUserByIdQuery(userId));
             if (!result.IsSuccess)
@@ -111,9 +129,12 @@ public static class AuthEndpoints
                 email = result.Value?.Email,
                 name = result.Value?.Name,
             });
-        }).RequireAuthorization();
+        });
 
-        authGroup.MapPost("logout", async (HttpContext context, [FromServices] IOptions<JwtSettings> options, IMediator mediator) =>
+        authGroup.MapPost("logout", async (
+            HttpContext context, 
+            [FromServices] IOptions<JwtSettings> options, 
+            IMediator mediator) =>
         {
             var jti = context.User.GetJti();
 
