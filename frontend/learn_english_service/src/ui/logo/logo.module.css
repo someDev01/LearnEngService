@@ -9,10 +9,15 @@
 
 .title{
     user-select: none;
-    color:rgb(255, 255, 255);
+    color: rgb(255, 102, 0);
     margin: 0;
+    font-weight: bold;
     font-size: 24px;
     font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+    span{
+        color: rgb(255, 255, 255);
+    }
 }
 
 @media (min-width: 1440px){

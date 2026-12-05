@@ -25,6 +25,10 @@
     background-color: rgb(56, 32, 18);
 }
 
+.icon.subs{
+    background-color: rgb(47, 47, 47);
+}
+
 .icon.train{
     background-color: rgb(38, 56, 18);
 }
