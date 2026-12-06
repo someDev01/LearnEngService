@@ -216,6 +216,7 @@ function VideoPlayer(){
                 onAddNoteContext={addContextToNote}
                 onClose={closeWordPopup}
                 noteCreating={noteCreating}
+                contextCreating={contextCreating}
                 setWord={setSelectedWord}
                 onHasWordInNotes={onHasWordInNotes}
                 onHasWordContext={onHasWordContext}

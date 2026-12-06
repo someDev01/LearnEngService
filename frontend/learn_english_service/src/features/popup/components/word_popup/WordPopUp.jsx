@@ -9,7 +9,7 @@ import SelectedWord from "../selected_word/SelectedWord";
 import ContextBlock from "../context_block/ContextBlock";
 import ButtonAddNoteOrContext from "../../../../ui/button_add/ButtonAddNoteOrContext";
 
-function WordPopUp({isOpen, word, onAddNoteWithContext, onAddNoteContext, onClose, noteCreating, onHasWordInNotes, onHasWordContext, context, youtubeVideoId, durationContext}){
+function WordPopUp({isOpen, word, onAddNoteWithContext, onAddNoteContext, onClose, noteCreating, contextCreating, onHasWordInNotes, onHasWordContext, context, youtubeVideoId, durationContext}){
     const [loading, setLoading] = useState(false);
     const [translation, setTranslation] = useState('показать перевод');
     const [isShowedTranslation, setIsShowedTranslation] = useState(false);
@@ -61,7 +61,7 @@ function WordPopUp({isOpen, word, onAddNoteWithContext, onAddNoteContext, onClos
                         text="+ Добавить контекст"
                         selectedText={word}
                         onAct={onAddNoteContext}
-                        creating={noteCreating}
+                        creating={contextCreating}
                     /> : 
                     <ButtonAddNoteOrContext 
                         text="+ Добавить заметку"
