@@ -1,9 +1,10 @@
 
+
 .popup{
     display: flex;
     flex-direction: column;
     justify-content: center;
-    max-width: 280px;
+    max-width: 300px;
     width: 100%;
     gap: 10px;
     padding: 14px 16px;
@@ -20,18 +21,6 @@
     padding: 12px 0px;
     gap: 20px;
     border-bottom: 1px solid rgb(50, 50, 50);
-}
-
-.word_input{
-    display: flex;
-    padding: 4px 0px;
-    font-size: 22px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    box-shadow: none;
-    border: none;
-    border-radius: 0;
-    outline: none;
-    transition: all .3s ease;
 }
 
 .word_input:focus{

@@ -1,6 +1,4 @@
-import { Bell, LogOut } from 'lucide-react';
-import styles from '../profile_settings/profile_settings.module.css';
-import Title from '../title/Title';
+import { LogOut } from 'lucide-react';
 import ProfileForm from '../profile_form/ProfileForm';
 import ProfileItem from '../profile_item/ProfileItem';
 import { authApi } from '../../../../api/auth';
@@ -13,11 +11,6 @@ function ProfileSettings(){
 
     const dispatch = useDispatch();
     
-    const onOpenNotification = () => {
-        console.log('Уведомления открыты');
-        
-    };
-
     const onLogout = async() => {
         try{
             const response = await authApi.logout();
@@ -43,14 +36,7 @@ function ProfileSettings(){
 
     const items = [
         {
-            id: 1,
-            Icon: Bell,
-            title: 'Уведомления',
-            color: '#e9e9e9',
-            onClick : onOpenNotification
-        },
-        {
-            id:2,
+            id:1,
             Icon: LogOut,
             title: 'Выйти из аккаунта',
             color: '#ea0000',

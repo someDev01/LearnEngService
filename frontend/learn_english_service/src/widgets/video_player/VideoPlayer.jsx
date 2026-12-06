@@ -10,9 +10,11 @@ import { videoPlayerApi } from '../../api/videoPlayer';
 import { toast } from 'react-toastify';
 import { formatTime } from '../../utils/format_time/formatTime';
 import { noteApi } from '../../api/note';
-import WordPopUp from '../popup/WordPopup';
 import VideoPlayerHeader from '../../features/player/components/video_player_header/VideoPlayerHeader';
 import { useLocation } from 'react-router-dom';
+import WordPopUp from '../../features/popup/components/word_popup/WordPopUp';
+import { noteContextApi } from '../../features/context/api/noteContext';
+
 
 function VideoPlayer(){
 
@@ -24,15 +26,28 @@ function VideoPlayer(){
     const [data, setData] = useState(null);
     const [usersNotes, setUsersNotes] = useState([]);
     const [noteCreating, setNoteCreating] = useState(false);
+    const [contextCreating, setContextCreating] = useState(false);
     const [selectedWord, setSelectedWord] = useState(null); 
 
     const location = useLocation();
 
-    const video = location.state?.video;    
+    const video = location.state?.video;  
 
     const onHasWordInNotes = (word) => {
         if(!word) return false;
         return usersNotes.some(note => note.word.toLowerCase() === word.toLowerCase());
+    }
+
+    const onHasWordContext = (word, context, youtubeVideoId) => {
+        if(!word || !context) return;
+
+        const note = usersNotes.find(n => n.word.toLowerCase() === word.toLowerCase());
+        if(!note) return;
+
+        return note.source?.find(s => 
+            s.youtubeVideoId === youtubeVideoId && 
+            s.context === context
+        );
     }
 
     const [subtitles, setSubtitles] = useState({
@@ -82,6 +97,39 @@ function VideoPlayer(){
 
         setNoteCreating(false);
     }
+
+    const addContextToNote = async(word) => {
+        const note = usersNotes.find(n => n.word.toLowerCase() === word.toLowerCase());
+        if(!note) return;
+
+        setContextCreating(true);
+
+        const {hours, minutes, seconds} = formatTime(currentTime);
+
+        const context = currentEn?.text;
+
+        const response = await noteContextApi.addNoteContext(
+            note.id,
+            video?.id,
+            data.youtubeId,
+            data.youtubeVideoTitle,
+            context,
+            hours,
+            minutes,
+            seconds
+        );
+
+        if(response.success){
+            setUsersNotes(prev => prev.map(n => n.id === note.id ? 
+                {...n, source: [...(n.source ?? []), response.data]} : n));
+            toast.success("Контекст добавлен");
+        }
+        else{
+            toast.error(response.error);
+        }
+
+        setContextCreating(false);
+    };
 
     const handleWordClick = (word) => {
         setSelectedWord(word);
@@ -155,6 +203,8 @@ function VideoPlayer(){
                         textRu={currentRu?.text}
                         onWordClick={handleWordClick}
                         onHasWordInNotes={onHasWordInNotes}
+                        onHasWordContext={onHasWordContext}
+                        youtubeVideoId={video.id}
                     />  
                 </div>
             </div>
@@ -163,10 +213,15 @@ function VideoPlayer(){
                 isOpen={isOpenPopup} 
                 word={selectedWord} 
                 onAddNoteWithContext={addWordWithContextToNote}
+                onAddNoteContext={addContextToNote}
                 onClose={closeWordPopup}
                 noteCreating={noteCreating}
                 setWord={setSelectedWord}
                 onHasWordInNotes={onHasWordInNotes}
+                onHasWordContext={onHasWordContext}
+                context={currentEn?.text}
+                youtubeVideoId={video.id}
+                durationContext={formatTime(currentTime)}
             />
         </>
     )

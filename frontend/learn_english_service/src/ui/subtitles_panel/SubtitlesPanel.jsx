@@ -1,16 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { Paperclip } from 'lucide-react';
 import styles from '../subtitles_panel/subtitles_panel.module.css';
-import ButtonAddNote from '../button_add/ButtonAddNote';
-import { useSelector } from 'react-redux';
 
-function SubtitlesPanel({
-  isShowedEn,
-  isShowedRu,
-  textEn,
-  textRu,
-  onWordClick,
-  onHasWordInNotes,
-}) {
+function SubtitlesPanel({isShowedEn, isShowedRu, textEn, textRu, onWordClick, onHasWordInNotes, onHasWordContext, youtubeVideoId})  {
   const words = (textEn || "").trim().split(/\s+/).filter(Boolean);
 
   const handleWordClick = (word, e) => {
@@ -39,16 +30,19 @@ function SubtitlesPanel({
                   (three && onHasWordInNotes(three)) ||
                   (prevTwo && onHasWordInNotes(prevTwo)) ||
                   (prevThree && onHasWordInNotes(prevThree));
+                
+                const ishasLinked = onHasWordContext(word, textEn, youtubeVideoId);
 
                 return (
                   <span
                     key={index}
                     className={styles.word_item}
                     onClick={(e) => handleWordClick(word, e)}
-                    style={{ color: isHighlighted ? '#ffc7a2' : 'white' }}
+                    style={{ color: isHighlighted ? '#ffc7a2': 'white' }}
                   >
                     {word}
                     {index < words.length - 1 ? ' ' : ''}
+                    {ishasLinked && <Paperclip size={12} style={{position:'absolute', top:'-5px', right:'-2px', color:'#979797'}}/>}
                   </span>
                 );
               })}

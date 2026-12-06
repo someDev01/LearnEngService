@@ -1,0 +1,9 @@
+
+.context_card{
+    display: flex;
+    flex-direction: column;
+    padding: 12px 10px;
+    border-radius: 10px;
+    width: 100%;
+    background-color: #222222;
+}

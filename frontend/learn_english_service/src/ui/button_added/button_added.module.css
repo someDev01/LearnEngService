@@ -3,10 +3,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 6px 12px;
+    padding: 8px 12px;
     gap: 10px;
     background-color: transparent;
-    border: 1px solid rgb(245, 163, 91);
+    border: 1px solid #6cfc76;
     border-radius: 6px;
 
     p{

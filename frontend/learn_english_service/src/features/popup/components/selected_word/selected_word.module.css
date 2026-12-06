@@ -1,0 +1,21 @@
+
+.word_block{
+    display: flex;
+    flex-direction: column;
+    padding: 2px 0px;
+    border: none;
+    border-radius: 0;
+
+    p{
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+}
+
+.word{
+    color: #e6e6e6;
+    font-size: 22px;
+}
+.status{
+    font-size: 12px;
+}

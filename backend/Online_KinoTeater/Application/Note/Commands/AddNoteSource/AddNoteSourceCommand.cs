@@ -1,3 +1,4 @@
+using Application.SharedDtos;
 using Domain.Model.Common;
 using MediatR;
 
@@ -12,4 +13,4 @@ public record AddNoteSourceCommand(
     string Context,
     int Hours,
     int Minutes,
-    int Seconds): IRequest<Result>;
+    int Seconds): IRequest<Result<ContextDto>>;

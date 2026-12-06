@@ -1,0 +1,12 @@
+
+.title_part{
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    gap: 10px;
+
+    p{
+        margin: 0;
+        font-size: 14px;
+    }
+}
