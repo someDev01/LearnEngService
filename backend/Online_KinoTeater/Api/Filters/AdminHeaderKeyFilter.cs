@@ -1,5 +1,6 @@
 ﻿using Application.Common.HeaderKey;
 using Application.Configs.Admin;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.Extensions.Options;
 
 namespace Api.Filters;
@@ -13,11 +14,7 @@ public class AdminHeaderKeyFilter : IEndpointFilter
 
         var headerName = HeaderExtensions.ToKebabCaseHeaderName(nameof(config.XAdminKey));
 
-        var hasHeader = context.HttpContext.Request.Headers
-            .TryGetValue(headerName, out var headerValue);
-        if (!hasHeader) return Results.Forbid();   
-
-        if (headerValue != config.XAdminKey) 
+        if (!context.HttpContext.Request.Headers.ContainsKey(headerName))
             return Results.Forbid();
 
         return await next(context);

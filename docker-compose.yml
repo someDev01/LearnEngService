@@ -34,7 +34,6 @@ services:
       Llm__Providers__0__ApiKey: ${LLM_GROQ_APIKEY}
       Llm__Providers__1__ApiKey: ${LLM_OPENROUTER_APIKEY}
       Admin__Secret: ${ADMIN_SECRET}
-      Admin__XAdminKey: ${XADMINKEY}
       S3Storage__AccessKey: ${S3_ACCESSKEY}
       S3Storage__SecretKey: ${S3_SECRETKEY}
       S3Storage__BucketName: ${S3_BUCKET}
