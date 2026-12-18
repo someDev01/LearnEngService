@@ -29,7 +29,7 @@ public static class SubtitleEndpoints
 
         subtitleGroup.MapGet("/all", async (IMediator mediator) =>
         {
-            var result = await mediator.Send(new GetSubtitlesQuery()); 
+            var result = await mediator.Send(new GetSubtitlesQuery());
             return Results.Ok(result.Value);
         }).RequireAuthorization("AdminOnlyAccess");
 

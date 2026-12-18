@@ -1,11 +1,10 @@
-import { NavLink } from 'react-router-dom';
 import ButtonX from '../../ui/button_x/ButtonX';
 import styles from '../side_bar/side_bar.module.css';
 import { BookMarkedIcon, Headphones, HomeIcon, PlayCircleIcon, User } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import SideBarItem from '../../ui/side_bar_item/SideBarItem';
 import { useDispatch } from 'react-redux';
 import { openModalTraining } from '../../redux/slices/modalSlice';
+import MenuItem from '../../features/navigation_menu/components/menu_item/MenuItem';
 
 function SideBar({isOpen, onClose}){
     
@@ -19,6 +18,9 @@ function SideBar({isOpen, onClose}){
         else setIsOpening(false);
     }, [isOpen]);
 
+    const iconSizeValue = 18;
+    const titleSizeValue = 16;
+
     const onOpenTraining = () => {
         dispatch(openModalTraining());
         onClose();
@@ -28,28 +30,41 @@ function SideBar({isOpen, onClose}){
         {
             to: "/",
             title: "Главная",
-            Icon: HomeIcon
-        },
-        {
-            to: "/dictionary",
-            title: "Словарь",
-            Icon: BookMarkedIcon
+            Icon: HomeIcon,
+            onAction: null,
+            iconSize: iconSizeValue,
+            titleSize: titleSizeValue
         },
         {
             to: "/videos",
             title: "Видео",
-            Icon: PlayCircleIcon
+            Icon: PlayCircleIcon,
+            onAction: null,
+            iconSize: iconSizeValue,
+            titleSize: titleSizeValue
         },
         {
             to:'',
             title: "Тренировка",
             Icon: Headphones,
-            onAction: onOpenTraining
+            onAction: onOpenTraining,
+            iconSize: iconSizeValue,
+            titleSize: titleSizeValue
+        },
+        {
+            to: "/dictionary",
+            title: "Словарь",
+            Icon: BookMarkedIcon,
+            onAction: null,
+            iconSize: iconSizeValue,
+            titleSize: titleSizeValue
         },
         {
             to: "/profile",
             title: "Профиль",
-            Icon: User
+            Icon: User,
+            iconSize: iconSizeValue,
+            titleSize: titleSizeValue
         }
     ];
 
@@ -59,10 +74,10 @@ function SideBar({isOpen, onClose}){
                 <ButtonX onClick={onClose}/>
                 <nav>
                     {items.map(item => (
-                        <SideBarItem
+                        <MenuItem
                             key={item.to}
                             {...item}
-                            onClick={onClose}
+                            purpose="side"
                         />
                     ))}
                 </nav>

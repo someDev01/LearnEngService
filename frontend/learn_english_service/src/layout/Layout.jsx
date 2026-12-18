@@ -1,12 +1,18 @@
 import { Outlet } from "react-router-dom";
 import Header from "../widgets/header/Header";
-import Footer from "../widgets/footer/Footer";
+import { deviceType, getScreenResolution } from "../utils/resolution/getScreenResolution";
+import Menu from './../features/navigation_menu/components/menu/Menu';
+
 
 function Layout(){
+
+    const currentDevice = getScreenResolution();
+
     return(
         <>
             <Header/>
             <Outlet/>
+            {currentDevice === deviceType.MOBILE && <Menu/>}
         </>
     )
 }
