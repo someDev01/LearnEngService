@@ -12,6 +12,6 @@ body{
 
 @media (max-width: 768px){
   body{
-    padding-bottom: calc(50px + 10px + env(safe-area-inset-bottom));
+    padding-bottom: calc(58px + 10px + env(safe-area-inset-bottom));
   }
 }

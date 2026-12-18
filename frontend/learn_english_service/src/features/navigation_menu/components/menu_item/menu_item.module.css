@@ -13,6 +13,7 @@
     align-items: center;
     justify-content: center;
     padding: 4px;
+    gap: 3px;
     height: 100%;
     width: 100%;
 }
