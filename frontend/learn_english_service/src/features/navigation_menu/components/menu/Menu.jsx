@@ -8,7 +8,7 @@ function Menu(){
 
     const dispatch = useDispatch();
 
-    const iconSizeValue = 18;
+    const iconSizeValue = 20;
     const titleSizeValue = 12;
 
     const onOpenTraining = () => {

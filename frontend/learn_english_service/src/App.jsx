@@ -40,7 +40,7 @@ function App() {
   return (
     <>
       {isNewYear && (
-        <CustomSnowFall snowflakeCount={18}/>
+        <CustomSnowFall snowflakeCount={12}/>
       )}
       <Routes>
           <Route element={<Layout/>}>
