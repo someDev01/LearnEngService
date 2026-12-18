@@ -9,6 +9,9 @@ import ContentPage from './pages/content/ContentPage';
 import NotificationToast from './ui/notif_toast/NotificationToast';
 import ProfilePage from './features/profile/page/ProfilePage';
 import VideoPlayer from './widgets/video_player/VideoPlayer';
+import { isNewYearSeason } from './utils/season/season';
+import CustomSnowFall from './widgets/custom_snowfall/CustomSnowFall';
+
 
 function App() {
 
@@ -17,6 +20,8 @@ function App() {
   const isAuth = !!user;
 
   const [showLoader, setShowLoader] = useState(true);
+
+  const isNewYear = isNewYearSeason();
 
   useEffect(() => {
     if(!loading){
@@ -34,6 +39,9 @@ function App() {
 
   return (
     <>
+      {isNewYear && (
+        <CustomSnowFall snowflakeCount={18}/>
+      )}
       <Routes>
           <Route element={<Layout/>}>
             <Route path='/' element={<HomePage/>}/> 
