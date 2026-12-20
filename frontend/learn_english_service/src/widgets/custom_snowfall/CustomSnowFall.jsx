@@ -1,6 +1,38 @@
 
 import { useEffect, useRef } from 'react';
 
+function drawSnowflake(ctx, x, y, radius, rotation, opacity) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+
+  ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+  ctx.lineWidth = Math.max(1, radius * 0.14);
+  ctx.lineCap = 'round';
+
+  for (let i = 0; i < 6; i++) {
+    ctx.rotate(Math.PI / 3);
+
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -radius);
+    ctx.stroke();
+
+    const branchStart = -radius * 0.55;
+    const branchLength = radius * 0.35;
+
+    ctx.beginPath();
+    ctx.moveTo(0, branchStart);
+    ctx.lineTo(-branchLength * 0.7, branchStart - branchLength * 0.7);
+    ctx.moveTo(0, branchStart);
+    ctx.lineTo(branchLength * 0.7, branchStart - branchLength * 0.7);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
 function CustomSnowFall({ snowflakeCount, style = {} }) {
   const canvasRef = useRef(null);
 
@@ -24,30 +56,30 @@ function CustomSnowFall({ snowflakeCount, style = {} }) {
     const flakes = Array.from({ length: snowflakeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 3 + 1.5,
-      speedY: Math.random() * 1 + 0.5, 
+      r: Math.random() * 5 + 4, 
+      speedY: Math.random() * 0.9 + 0.4,
       speedX: Math.random() * 0.6 - 0.3,
-      opacity: Math.random() * 0.5 + 0.4,
+      opacity: Math.random() * 0.45 + 0.45,
+      rotation: Math.random() * Math.PI * 2,
+      rotationSpeed: (Math.random() - 0.5) * 0.02,
     }));
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
       for (const flake of flakes) {
-        ctx.beginPath();
-        ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
-        ctx.fill();
+        drawSnowflake(ctx, flake.x, flake.y, flake.r, flake.rotation, flake.opacity);
 
         flake.y += flake.speedY;
         flake.x += flake.speedX;
+        flake.rotation += flake.rotationSpeed;
 
-        if (flake.y > height) {
-          flake.y = -5;
+        if (flake.y > height + flake.r) {
+          flake.y = -flake.r;
           flake.x = Math.random() * width;
         }
-        if (flake.x > width) flake.x = 0;
-        if (flake.x < 0) flake.x = width;
+        if (flake.x > width + flake.r) flake.x = -flake.r;
+        if (flake.x < -flake.r) flake.x = width + flake.r;
       }
 
       animationFrameId = requestAnimationFrame(render);
